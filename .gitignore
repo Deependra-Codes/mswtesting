@@ -27,6 +27,8 @@ dist-ssr
 coverage
 .nyc_output
 .playwright
+playwright-report
+test-results
 
 # Environment
 .env
