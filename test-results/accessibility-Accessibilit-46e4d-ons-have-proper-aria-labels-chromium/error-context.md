@@ -1,0 +1,100 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e6]:
+      - link "🛍️ TDD Store" [ref=e7] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=e8]:
+        - link "Home" [ref=e9] [cursor=pointer]:
+          - /url: /
+        - link "Shopping cart" [ref=e10] [cursor=pointer]:
+          - /url: /cart
+          - img [ref=e11]
+          - text: Cart
+  - main [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - heading "Our Products" [level=1] [ref=e16]
+        - paragraph [ref=e17]: Discover our curated collection of premium products
+      - generic [ref=e18]:
+        - generic [ref=e19]:
+          - generic [ref=e20]:
+            - img "Handmade Leather Wallet" [ref=e21]
+            - generic [ref=e22]: In Stock
+          - generic [ref=e23]:
+            - heading "Handmade Leather Wallet" [level=3] [ref=e24]
+            - paragraph [ref=e25]: ₹1,299.00
+            - generic [ref=e26]:
+              - button "View Handmade Leather Wallet" [ref=e27] [cursor=pointer]: View Details
+              - button "Add Handmade Leather Wallet to cart" [ref=e28] [cursor=pointer]:
+                - generic [ref=e29]:
+                  - img [ref=e30]
+                  - text: Add to Cart
+        - generic [ref=e32]:
+          - generic [ref=e33]:
+            - img "Vintage Denim Jacket" [ref=e34]
+            - generic [ref=e35]: In Stock
+          - generic [ref=e36]:
+            - heading "Vintage Denim Jacket" [level=3] [ref=e37]
+            - paragraph [ref=e38]: ₹3,499.00
+            - generic [ref=e39]:
+              - button "View Vintage Denim Jacket" [ref=e40] [cursor=pointer]: View Details
+              - button "Add Vintage Denim Jacket to cart" [ref=e41] [cursor=pointer]:
+                - generic [ref=e42]:
+                  - img [ref=e43]
+                  - text: Add to Cart
+        - generic [ref=e45]:
+          - generic [ref=e46]:
+            - img "Wireless Bluetooth Headphones" [ref=e47]
+            - generic [ref=e48]: In Stock
+          - generic [ref=e49]:
+            - heading "Wireless Bluetooth Headphones" [level=3] [ref=e50]
+            - paragraph [ref=e51]: ₹2,499.00
+            - generic [ref=e52]:
+              - button "View Wireless Bluetooth Headphones" [ref=e53] [cursor=pointer]: View Details
+              - button "Add Wireless Bluetooth Headphones to cart" [ref=e54] [cursor=pointer]:
+                - generic [ref=e55]:
+                  - img [ref=e56]
+                  - text: Add to Cart
+        - generic [ref=e58]:
+          - generic [ref=e59]:
+            - img "Minimalist Watch" [ref=e60]
+            - generic [ref=e61]: In Stock
+          - generic [ref=e62]:
+            - heading "Minimalist Watch" [level=3] [ref=e63]
+            - paragraph [ref=e64]: ₹5,999.00
+            - generic [ref=e65]:
+              - button "View Minimalist Watch" [ref=e66] [cursor=pointer]: View Details
+              - button "Add Minimalist Watch to cart" [ref=e67] [cursor=pointer]:
+                - generic [ref=e68]:
+                  - img [ref=e69]
+                  - text: Add to Cart
+        - generic [ref=e71]:
+          - generic [ref=e72]:
+            - img "Organic Cotton T-Shirt" [ref=e73]
+            - generic [ref=e74]: In Stock
+          - generic [ref=e75]:
+            - heading "Organic Cotton T-Shirt" [level=3] [ref=e76]
+            - paragraph [ref=e77]: ₹899.00
+            - generic [ref=e78]:
+              - button "View Organic Cotton T-Shirt" [ref=e79] [cursor=pointer]: View Details
+              - button "Add Organic Cotton T-Shirt to cart" [ref=e80] [cursor=pointer]:
+                - generic [ref=e81]:
+                  - img [ref=e82]
+                  - text: Add to Cart
+        - generic [ref=e84]:
+          - generic [ref=e85]:
+            - img "Ceramic Coffee Mug Set" [ref=e86]
+            - generic [ref=e87]: In Stock
+          - generic [ref=e88]:
+            - heading "Ceramic Coffee Mug Set" [level=3] [ref=e89]
+            - paragraph [ref=e90]: ₹1,299.00
+            - generic [ref=e91]:
+              - button "View Ceramic Coffee Mug Set" [ref=e92] [cursor=pointer]: View Details
+              - button "Add Ceramic Coffee Mug Set to cart" [ref=e93] [cursor=pointer]:
+                - generic [ref=e94]:
+                  - img [ref=e95]
+                  - text: Add to Cart
+```

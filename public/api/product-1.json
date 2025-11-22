@@ -1,0 +1,20 @@
+{
+  "id": "1",
+  "name": "Handmade Leather Wallet",
+  "price": 1299,
+  "images": [
+    "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&h=800&fit=crop",
+    "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&h=800&fit=crop",
+    "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&h=800&fit=crop"
+  ],
+  "description": "Slim full-grain leather wallet with multiple card slots and cash compartment. Handcrafted with premium Italian leather. This wallet combines style and functionality, featuring RFID blocking technology to protect your cards.",
+  "stock": 12,
+  "sku": "WLT-001",
+  "specifications": {
+    "material": "Italian Full-Grain Leather",
+    "dimensions": "4.5\" x 3.5\" x 0.5\"",
+    "weight": "85g",
+    "color": "Brown"
+  }
+}
+

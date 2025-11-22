@@ -1,0 +1,19 @@
+{
+  "id": "3",
+  "name": "Wireless Bluetooth Headphones",
+  "price": 2499,
+  "images": [
+    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&h=800&fit=crop",
+    "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&h=800&fit=crop"
+  ],
+  "description": "Premium noise-cancelling wireless headphones with 30-hour battery life and crystal-clear sound. Features active noise cancellation and quick charge technology.",
+  "stock": 15,
+  "sku": "HP-003",
+  "specifications": {
+    "battery": "30 hours playback",
+    "connectivity": "Bluetooth 5.0",
+    "weight": "250g",
+    "color": "Black"
+  }
+}
+

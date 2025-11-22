@@ -1,0 +1,18 @@
+{
+  "id": "5",
+  "name": "Organic Cotton T-Shirt",
+  "price": 899,
+  "images": [
+    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&h=800&fit=crop"
+  ],
+  "description": "Soft, breathable organic cotton t-shirt. Available in multiple colors. Sustainable and eco-friendly. Perfect for everyday wear.",
+  "stock": 20,
+  "sku": "TSH-005",
+  "specifications": {
+    "material": "100% Organic Cotton",
+    "sizes": "XS, S, M, L, XL, XXL",
+    "care": "Machine wash cold",
+    "colors": "White, Black, Navy, Gray"
+  }
+}
+

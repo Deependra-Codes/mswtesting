@@ -1,0 +1,18 @@
+{
+  "id": "6",
+  "name": "Ceramic Coffee Mug Set",
+  "price": 1299,
+  "images": [
+    "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=800&h=800&fit=crop"
+  ],
+  "description": "Set of 4 handcrafted ceramic mugs. Dishwasher safe and microwave friendly. Perfect for your morning coffee or tea.",
+  "stock": 10,
+  "sku": "MUG-006",
+  "specifications": {
+    "material": "Ceramic",
+    "capacity": "12oz each",
+    "dishwasher": "Yes",
+    "microwave": "Yes"
+  }
+}
+

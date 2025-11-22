@@ -1,0 +1,58 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e6]:
+      - link "🛍️ TDD Store" [ref=e7] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=e8]:
+        - link "Home" [ref=e9] [cursor=pointer]:
+          - /url: /
+        - link "Shopping cart" [ref=e10] [cursor=pointer]:
+          - /url: /cart
+          - img [ref=e11]
+          - text: Cart
+  - main [ref=e13]:
+    - generic [ref=e14]:
+      - button "Back to Catalog" [ref=e15] [cursor=pointer]:
+        - img [ref=e16]
+        - text: Back to Catalog
+      - generic [ref=e18]:
+        - generic [ref=e19]:
+          - img "Handmade Leather Wallet" [ref=e21]
+          - generic [ref=e22]:
+            - button "Handmade Leather Wallet view 1" [ref=e23] [cursor=pointer]:
+              - img "Handmade Leather Wallet view 1" [ref=e24]
+            - button "Handmade Leather Wallet view 2" [ref=e25] [cursor=pointer]:
+              - img "Handmade Leather Wallet view 2" [ref=e26]
+            - button "Handmade Leather Wallet view 3" [ref=e27] [cursor=pointer]:
+              - img "Handmade Leather Wallet view 3" [ref=e28]
+        - generic [ref=e29]:
+          - heading "Handmade Leather Wallet" [level=1] [ref=e30]
+          - paragraph [ref=e31]: ₹1,299.00
+          - paragraph [ref=e33]: Slim full-grain leather wallet with multiple card slots and cash compartment. Handcrafted with premium Italian leather. This wallet combines style and functionality, featuring RFID blocking technology to protect your cards.
+          - generic [ref=e34]:
+            - heading "Specifications" [level=2] [ref=e35]
+            - generic [ref=e36]:
+              - generic [ref=e37]:
+                - term [ref=e38]: material
+                - definition [ref=e39]: Italian Full-Grain Leather
+              - generic [ref=e40]:
+                - term [ref=e41]: dimensions
+                - definition [ref=e42]: 4.5" x 3.5" x 0.5"
+              - generic [ref=e43]:
+                - term [ref=e44]: weight
+                - definition [ref=e45]: 85g
+              - generic [ref=e46]:
+                - term [ref=e47]: color
+                - definition [ref=e48]: Brown
+          - generic [ref=e49]:
+            - paragraph [ref=e50]: "SKU: WLT-001"
+            - paragraph [ref=e51]:
+              - text: "Stock:"
+              - generic [ref=e52]: 12 available
+          - button "Add Handmade Leather Wallet to cart" [ref=e53] [cursor=pointer]:
+            - img [ref=e54]
+            - text: Add to Cart
+```
