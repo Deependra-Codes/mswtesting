@@ -171,7 +171,6 @@ export function ProductPage() {
             onClick={handleAddToCart}
             disabled={isOutOfStock}
             className="w-full px-6 py-4 bg-gradient-to-r from-primary-600 to-primary-500 text-white rounded-lg hover:from-primary-700 hover:to-primary-600 disabled:from-gray-300 disabled:to-gray-300 disabled:cursor-not-allowed transition-all duration-200 text-lg font-bold shadow-lg hover:shadow-xl transform hover:scale-105 disabled:transform-none flex items-center justify-center gap-2"
-            aria-label={`Add ${product.name} to cart`}
           >
             {isOutOfStock ? (
               'Out of Stock'

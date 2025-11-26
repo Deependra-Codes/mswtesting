@@ -1,13 +1,11 @@
 import React from 'react';
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { HomePage } from '@/pages/HomePage';
 import { CartProvider } from '@/context/CartContext';
-import productsData from '../../../public/api/products.json';
-
-// Mock fetch
-global.fetch = vi.fn();
+import { http, HttpResponse } from 'msw';
+import { server } from '@/mocks/server';
 
 const renderWithProviders = (ui: React.ReactElement) => {
   return render(
@@ -19,16 +17,11 @@ const renderWithProviders = (ui: React.ReactElement) => {
 
 describe('Catalog Integration', () => {
   beforeEach(() => {
-    vi.clearAllMocks();
     localStorage.clear();
+    window.history.pushState({}, 'Catalog Test', '/');
   });
 
   it('loads and displays products from API', async () => {
-    vi.mocked(global.fetch).mockResolvedValueOnce({
-      ok: true,
-      json: async () => productsData,
-    });
-
     renderWithProviders(<HomePage />);
 
     // Should show loading state initially
@@ -45,10 +38,11 @@ describe('Catalog Integration', () => {
   });
 
   it('displays empty state when no products are available', async () => {
-    vi.mocked(global.fetch).mockResolvedValueOnce({
-      ok: true,
-      json: async () => [],
-    });
+    server.use(
+      http.get('/api/products.json', () => {
+        return HttpResponse.json([]);
+      })
+    );
 
     renderWithProviders(<HomePage />);
 
@@ -59,10 +53,7 @@ describe('Catalog Integration', () => {
   });
 
   it('displays error banner when API fails', async () => {
-    vi.mocked(global.fetch).mockResolvedValueOnce({
-      ok: true,
-      json: async () => ({ error: true, message: 'Failed to load products' }),
-    });
+    window.history.pushState({}, 'Catalog Error Test', '/?fixture=error');
 
     renderWithProviders(<HomePage />);
 
@@ -73,7 +64,11 @@ describe('Catalog Integration', () => {
   });
 
   it('displays error banner when fetch throws', async () => {
-    vi.mocked(global.fetch).mockRejectedValueOnce(new Error('Network error'));
+    server.use(
+      http.get('/api/products.json', () => {
+        return HttpResponse.error();
+      })
+    );
 
     renderWithProviders(<HomePage />);
 

@@ -1,37 +1,36 @@
 import React from 'react';
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { BrowserRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { ProductPage } from '@/pages/ProductPage';
 import { CartProvider } from '@/context/CartContext';
 import { Header } from '@/components/Header';
-import productData from '../../../public/api/product-1.json';
 
-// Mock fetch
-global.fetch = vi.fn();
+const renderWithProviders = (
+  ui: React.ReactElement,
+  options: { initialEntries?: string[]; routePath?: string } = {}
+) => {
+  const { initialEntries = ['/product/1'], routePath = '/product/:id' } = options;
 
-const renderWithProviders = (ui: React.ReactElement) => {
   return render(
-    <BrowserRouter>
-      <CartProvider>{ui}</CartProvider>
-    </BrowserRouter>
+    <MemoryRouter initialEntries={initialEntries}>
+      <CartProvider>
+        <Routes>
+          <Route path={routePath} element={ui} />
+        </Routes>
+      </CartProvider>
+    </MemoryRouter>
   );
 };
 
 describe('Add to Cart Integration', () => {
   beforeEach(() => {
-    vi.clearAllMocks();
     localStorage.clear();
   });
 
   it('adds product to cart from product page', async () => {
     const user = userEvent.setup();
-
-    vi.mocked(global.fetch).mockResolvedValueOnce({
-      ok: true,
-      json: async () => productData,
-    });
 
     renderWithProviders(
       <>
@@ -58,11 +57,6 @@ describe('Add to Cart Integration', () => {
 
   it('increments quantity when adding same product twice', async () => {
     const user = userEvent.setup();
-
-    vi.mocked(global.fetch).mockResolvedValue({
-      ok: true,
-      json: async () => productData,
-    });
 
     renderWithProviders(
       <>
@@ -92,11 +86,6 @@ describe('Add to Cart Integration', () => {
 
   it('persists cart to localStorage', async () => {
     const user = userEvent.setup();
-
-    vi.mocked(global.fetch).mockResolvedValueOnce({
-      ok: true,
-      json: async () => productData,
-    });
 
     renderWithProviders(
       <>
@@ -134,7 +123,7 @@ describe('Add to Cart Integration', () => {
     ];
     localStorage.setItem('cart', JSON.stringify(existingCart));
 
-    renderWithProviders(<Header />);
+    renderWithProviders(<Header />, { initialEntries: ['/'], routePath: '/' });
 
     await waitFor(() => {
       const cartCount = screen.getByTestId('cart-count');

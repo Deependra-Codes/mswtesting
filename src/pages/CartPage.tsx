@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { useCart } from '@/context/CartContext';
 import { formatPrice } from '@/lib/currency';
 import { calculateTotals } from '@/lib/cart';
+import { useEffect, useState } from 'react';
 
 const TAX_RATE = 0.18; // 18% GST
 
@@ -9,6 +10,30 @@ export function CartPage() {
   const navigate = useNavigate();
   const { items, updateQuantity, removeItem, getItemCount } = useCart();
   const totals = calculateTotals(items, TAX_RATE);
+
+  // Local state to make quantity input editing smoother (supports clear + type flows)
+  const [quantityInputs, setQuantityInputs] = useState<Record<string, string>>({});
+
+  // Keep local input values in sync when cart items change
+  useEffect(() => {
+    setQuantityInputs(prev => {
+      const next: Record<string, string> = {};
+      for (const item of items) {
+        const existing = prev[item.id];
+        next[item.id] = existing ?? String(item.quantity);
+      }
+      return next;
+    });
+  }, [items]);
+
+  const handleQuantityChange = (id: string, value: string) => {
+    setQuantityInputs(prev => ({ ...prev, [id]: value }));
+
+    const parsed = parseInt(value, 10);
+    if (!Number.isNaN(parsed) && parsed > 0) {
+      updateQuantity(id, parsed);
+    }
+  };
 
   if (items.length === 0) {
     return (
@@ -79,8 +104,8 @@ export function CartPage() {
                       id={`quantity-${item.id}`}
                       type="number"
                       min="1"
-                      value={item.quantity}
-                      onChange={e => updateQuantity(item.id, parseInt(e.target.value) || 1)}
+                      value={quantityInputs[item.id] ?? String(item.quantity)}
+                      onChange={e => handleQuantityChange(item.id, e.target.value)}
                       className="w-20 px-2 py-1 border border-gray-300 rounded-md text-center"
                       aria-label={`Quantity for ${item.name}`}
                     />
